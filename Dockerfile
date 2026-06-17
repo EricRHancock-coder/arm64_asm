@@ -21,9 +21,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     # Swap 'qemu-user' for 'qemu-user-static' if you plan to use binfmt_misc
     # or chroot into a foreign-arch rootfs (+~20 MB).
     qemu-user \
-    # Editor: LazyVim starter is bootstrapped at build time;
-    # plugins resolve lazily on first nvim launch.
-    neovim \
+    # curl and git are needed to fetch the Neovim release tarball and LazyVim starter.
+    # The apt 'neovim' package on bookworm is v0.7.2, which is too old for LazyVim
+    # (requires ≥ 0.9). We install the official release binary below instead.
+    curl \
     git \
     # SSH server + privilege escalation
     openssh-server \
@@ -55,6 +56,14 @@ RUN mkdir -p /var/run/sshd \
     && sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin no/' /etc/ssh/sshd_config \
     && echo "PermitRootLogin no" >> /etc/ssh/sshd_config \
     && echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config
+
+# ── Neovim — official arm64 release binary (LazyVim requires ≥ 0.9) ───────────
+# To upgrade: change the NVIM_VERSION build arg or the tag below.
+ARG NVIM_VERSION=v0.12.3
+RUN curl -fsSL \
+        "https://github.com/neovim/neovim/releases/download/${NVIM_VERSION}/nvim-linux-arm64.tar.gz" \
+        | tar -xz -C /usr/local --strip-components=1 \
+    && nvim --version | head -1
 
 # ── LazyVim bootstrap (starter config only; plugins lazy-load on first nvim) ──
 RUN git clone --depth=1 https://github.com/LazyVim/starter /home/dev/.config/nvim \

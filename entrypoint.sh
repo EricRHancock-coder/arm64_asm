@@ -21,8 +21,8 @@ if [ -z "$(ls -A /work/src 2>/dev/null)" ]; then
 //   ld  -o ../build/hello   ../build/hello.o
 //   ../build/hello
 //
-// Debug:
-//   gdb-minimal ../build/hello
+// Debug (the gdb-minimal package installs the binary as 'gdb'):
+//   gdb ../build/hello
 //     (gdb) break _start
 //     (gdb) run
 //     (gdb) info registers

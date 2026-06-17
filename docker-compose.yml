@@ -9,6 +9,13 @@ services:
         # Change it here, then rebuild:
         #   docker compose build && docker compose up -d --force-recreate
         DEV_PASSWORD: arm64dev
+        # ── Neovim version ────────────────────────────────────────────────────
+        # Controls which Neovim release binary is downloaded at build time.
+        # The build argument name is NVIM_VERSION (see ARG NVIM_VERSION in Dockerfile).
+        # Must be a tag from https://github.com/neovim/neovim/releases
+        # Change it here, then rebuild:
+        #   docker compose build && docker compose up -d --force-recreate
+        NVIM_VERSION: v0.12.3
     image: arm64-asm:latest
     container_name: arm64-asm
     ports:
