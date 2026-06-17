@@ -1,0 +1,23 @@
+services:
+  arm64-asm:
+    build:
+      context: .
+      args:
+        # ── Password configuration ─────────────────────────────────────────────
+        # This sets the SSH login password for the 'dev' user.
+        # The build argument name is DEV_PASSWORD (see ARG DEV_PASSWORD in Dockerfile).
+        # Change it here, then rebuild:
+        #   docker compose build && docker compose up -d --force-recreate
+        DEV_PASSWORD: arm64dev
+    image: arm64-asm:latest
+    container_name: arm64-asm
+    ports:
+      # Bound to localhost only — not accessible from outside this machine.
+      # Change 127.0.0.1 to 0.0.0.0 to expose on all interfaces (less safe).
+      - "127.0.0.1:2222:22"
+    volumes:
+      # CMake-style layout: project root is /work inside the container.
+      #   /work/src   ← your .s / .c source files  (./src on host)
+      #   /work/build ← cmake -B build output       (./build on host)
+      - ./:/work
+    restart: unless-stopped

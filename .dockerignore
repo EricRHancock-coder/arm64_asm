@@ -1,0 +1,7 @@
+# Exclude everything from the build context except what Docker actually needs.
+# This keeps the build context small and avoids accidentally baking source
+# files or build artifacts into the image.
+**
+
+!Dockerfile
+!entrypoint.sh
